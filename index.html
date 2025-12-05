@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto React - BERRY MOD APEKA</title>
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://berrymodapeka.edgeone.app/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="apple-touch-startup-image" href="https://i.supaimg.com/a9f49664-44d7-437d-81a0-624515c3a777.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* ========== ROOT VARIABLES ========== */
+        :root {
+            --primary: #647cf7;
+            --primary-light: #7b8cff;
+            --accent: #8a6bff;
+            --bg: #131627;
+            --text: #d5d7e3;
+            --success: #4ade80;
+            --error: #ff6b6b;
+            --warning: #ff8585;
+            --card-bg: rgba(19, 22, 39, 0.78);
+            --modal-bg: rgba(22, 26, 45, 0.98);
+        }
+
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0e1120;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(100, 124, 247, 0.06), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(123, 140, 255, 0.04), transparent 40%),
+                linear-gradient(135deg, #0e1120 0%, #131627 100%);
+            padding-top: 70px;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        .headbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(19, 22, 39, 0.65);
+            border-bottom: 1px solid rgba(100, 124, 247, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .headbar h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .headbar a,
+        .headbar button {
+            color: #ffffff !important;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .headbar a:hover,
+        .headbar button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .toggle-icon {
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toggle-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* ========== BREADCRUMB ========== */
+        .breadcrumb {
+            padding: 12px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .breadcrumb a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 0.85;
+        }
+
+        .breadcrumb .separator {
+            color: var(--primary);
+            font-weight: 400;
+        }
+
+        .breadcrumb .active {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: 2.6rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 124, 247, 0.22);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ========== BRAND HEADER ========== */
+        .brand-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 2.4rem;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(100, 124, 247, 0.15);
+        }
+
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(25, 29, 48, 0.8);
+            border: 1px solid rgba(100, 124, 247, 0.3);
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .brand-text h2 {
+            font-weight: 900;
+            font-size: 1.7rem;
+            color: #f2f4ff;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .verified-badge {
+            color: var(--success);
+            font-size: 1.15rem;
+        }
+
+        .subtitle {
+            color: #a8b0d4;
+            font-size: 0.97rem;
+            margin-top: 6px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* ========== FORM ELEMENTS ========== */
+        .input-group {
+            margin-bottom: 1.85rem;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #cbd0e6;
+            font-size: 0.99rem;
+        }
+
+        .label-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(100, 124, 247, 0.12);
+            color: var(--primary-light);
+            font-size: 0.87rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .prefix-icon {
+            position: absolute;
+            left: 18px;
+            color: #7a82b0;
+            font-size: 1.05rem;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 18px 15px 50px;
+            background: rgba(25, 29, 48, 0.7);
+            border: 1px solid rgba(100, 124, 247, 0.32);
+            border-radius: 14px;
+            color: #eaf0ff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.03rem;
+            outline: none;
+            transition: all 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(100, 124, 247, 0.24);
+        }
+
+        /* ========== BUTTONS ========== */
+        .glow-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            padding: 12px 36px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #5365F7, #6b7dff);
+            letter-spacing: 1px;
+            overflow: hidden;
+            box-shadow: 0 0 18px rgba(83, 101, 247, 0.55);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .glow-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, transparent, #8a9bff, #5365F7, transparent);
+            animation: moveShine 2.8s linear infinite;
+        }
+
+        .glow-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 28px rgba(83, 101, 247, 0.8);
+        }
+
+        .glow-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 0 12px rgba(83, 101, 247, 0.4);
+        }
+
+        @keyframes moveShine {
+            0% { left: -100%; }
+            100% { left: 120%; }
+        }
+
+        /* ========== LOADING BAR ========== */
+        #loadingBarContainer {
+            height: 8px;
+            background: rgba(30, 35, 60, 0.65);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 24px;
+            display: none;
+            position: relative;
+            max-width: 320px;
+            margin: 24px auto 0;
+        }
+
+        #loadingBar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5365F7, #6b7dff);
+            background-size: 200% 100%;
+            animation: loadingGlow 1.6s ease infinite;
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        @keyframes loadingGlow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ========== TOAST ========== */
+        #toast {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            padding: 16px 28px;
+            border-radius: 16px;
+            background: rgba(19, 22, 39, 0.97);
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 124, 247, 0.28);
+            transform: translateX(220%);
+            transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+            z-index: 9999;
+        }
+
+        #toast.show {
+            transform: translateX(0);
+        }
+
+        /* ========== MODAL ========== */
+        #alertModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.72);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            backdrop-filter: blur(10px);
+        }
+
+        #alertModal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--modal-bg);
+            border-radius: 22px;
+            padding: 2.2rem;
+            max-width: 460px;
+            width: 92%;
+            text-align: left;
+            position: relative;
+            border: 1px solid rgba(100, 124, 247, 0.3);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-content i {
+            font-size: 2.3rem;
+            color: var(--error);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .modal-content h3 {
+            color: var(--warning);
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-size: 1.4rem;
+        }
+
+        .modal-content p {
+            color: #d2d6ec;
+            line-height: 1.6;
+            margin-bottom: 26px;
+            font-size: 0.98rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 14px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .ok-btn {
+            background: rgba(100, 124, 247, 0.16);
+            color: var(--primary-light);
+        }
+
+        .ok-btn:hover {
+            background: rgba(100, 124, 247, 0.28);
+        }
+
+        .upgrade-btn {
+            background: linear-gradient(135deg, #8a6bff, #647cf7);
+            color: white;
+            font-weight: 700;
+        }
+
+        .upgrade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(100, 124, 247, 0.45);
+        }
+
+        /* ========== SIDEBAR ========== */
+        .social-sidebar {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 260px;
+            height: 100vh;
+            background: rgba(19, 22, 39, 0.88);
+            backdrop-filter: blur(18px);
+            border-left: 1px solid rgba(100, 124, 247, 0.25);
+            padding: 80px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 999;
+            transition: right 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .social-sidebar.open {
+            right: 0;
+        }
+
+        .social-sidebar h3 {
+            color: var(--primary-light);
+            margin-bottom: 22px;
+            font-size: 1.15rem;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 13px 22px;
+            border-radius: 16px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.28s ease;
+            background: rgba(32, 37, 62, 0.45);
+        }
+
+        .social-link:hover {
+            background: rgba(100, 124, 247, 0.25);
+            transform: translateX(-6px);
+            color: var(--primary-light);
+        }
+
+        .social-link i {
+            font-size: 1.35rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 2.3rem 1rem;
+            color: #9aa0b5;
+            font-size: 0.93rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(100, 124, 247, 0.15);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="headbar">
+        <a href="index.html">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1>Auto React</h1>
+        <button id="sidebarToggle">
+            <i class="fas fa-bars toggle-icon" id="toggleIcon"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="social-sidebar" id="socialSidebar">
+        <h3><i class="fas fa-headset"></i> Hubungi Kami</h3>
+        <a href="https://whatsapp.com/channel/0029VbBLHVC1NCrPWnY9CD3L" target="_blank" class="social-link">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="https://youtube.com/@BERRYV4VFX" target="_blank" class="social-link">
+            <i class="fab fa-youtube"></i> YouTube
+        </a>
+        <a href="https://instagram.com/berry_v4" target="_blank" class="social-link">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+        <a href="https://t.me/berryv4" target="_blank" class="social-link">
+            <i class="fab fa-telegram"></i> Telegram
+        </a>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span class="active">Auto React</span>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <div class="card">
+            <div class="brand-header">
+                <img src="https://i.supaimg.com/edb58078-2135-4d74-a70c-8a832c70f2cd.webp" alt="Logo" class="brand-logo">
+                <div class="brand-text">
+                    <h2>
+                        BERRY V4
+                        <span class="verified-badge"><i class="fas fa-check-circle"></i></span>
+                    </h2>
+                    <p class="subtitle">Berry Mod Apeka</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="postUrl">
+                    <span class="label-icon"><i class="fas fa-link"></i></span>
+                    <span>URL Postingan Saluran</span>
+                </label>
+                <div class="input-wrapper">
+                    <i class="fas fa-external-link-alt prefix-icon"></i>
+                    <input type="text" id="postUrl" class="form-control" placeholder="https://whatsapp.com/channel/0029.../781">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="emojis">
+                    <span class="label-icon"><i class="fas fa-icons"></i></span>
+                    <span>Reaction</span>
+                </label>
+                <div class="input-wrapper">
+                    <i class="fas fa-face-smile prefix-icon"></i>
+                    <input type="text" id="emojis" class="form-control" placeholder="Contoh: &#x1F92D;,&#x1F970;,&#x1F620;">
+                </div>
+            </div>
+
+            <button class="glow-button" id="sendBtn">
+                SEND REACT
+            </button>
+
+            <div id="loadingBarContainer">
+                <div id="loadingBar"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Berhasil dikirim!</span>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal">
+        <div class="modal-content">
+            <i class="fas fa-circle-exclamation"></i>
+            <h3>Validasi Gagal</h3>
+            <p id="alertMessage">Input tidak sesuai. Periksa kembali.</p>
+            <div class="modal-actions">
+                <button class="modal-btn ok-btn" id="closeAlert">
+                    <i class="fas fa-check"></i> Ok
+                </button>
+                <button class="modal-btn upgrade-btn" id="upgradeBtn">
+                    <i class="fas fa-crown"></i> Upgrade
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://whatsapp.com/channel/0029VbBLHVC1NCrPWnY9CD3L" target="_blank">SALURAN WHATSAPP</a>
+        </p>
+        <hr style="border: none; border-top: 1px solid rgba(100, 124, 247, 0.15); margin: 1rem auto; width: 50%;">
+        <p>&copy; 2025 <a href="https://lynk.id/berryv4" target="_blank">BERRY V4</a>, all rights reserved</p>
+    </footer>
+
+    <script>
+        // ========== DOM ELEMENTS ==========
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('socialSidebar');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const sendBtn = document.getElementById('sendBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const alertModal = document.getElementById('alertModal');
+        const alertMessage = document.getElementById('alertMessage');
+        const closeAlert = document.getElementById('closeAlert');
+        const upgradeBtn = document.getElementById('upgradeBtn');
+        const loadingBarContainer = document.getElementById('loadingBarContainer');
+        const loadingBar = document.getElementById('loadingBar');
+        const postUrlInput = document.getElementById('postUrl');
+        const emojisInput = document.getElementById('emojis');
+
+        // ========== SIDEBAR TOGGLE ==========
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            toggleIcon.classList.toggle('rotated');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!sidebar.contains(event.target) && 
+                !toggleBtn.contains(event.target) && 
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                toggleIcon.classList.remove('rotated');
+            }
+        });
+
+        // ========== TOAST FUNCTIONS ==========
+        function showToast(message, isError = false) {
+            toastMessage.textContent = message;
+            toast.querySelector('i').className = isError ? 
+                'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            toast.querySelector('i').style.color = isError ? 
+                'var(--error)' : 'var(--success)';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ========== MODAL FUNCTIONS ==========
+        function showAlert(message) {
+            alertMessage.textContent = message;
+            alertModal.classList.add('show');
+        }
+
+        function hideAlert() {
+            alertModal.classList.remove('show');
+        }
+
+        closeAlert.addEventListener('click', hideAlert);
+
+        upgradeBtn.addEventListener('click', () => {
+            window.open('https://lynk.id/berryv4', '_blank');
+            hideAlert();
+        });
+
+        // ========== VALIDATION FUNCTIONS ==========
+        function isValidWhatsAppChannelUrl(url) {
+            try {
+                const urlObj = new URL(url);
+                return urlObj.hostname === 'whatsapp.com' && 
+                       urlObj.pathname.includes('/channel/');
+            } catch {
+                return false;
+            }
+        }
+
+        function isEmoji(text) {
+            const emojiRegex = /[\p{Emoji_Presentation}\u2700-\u27bf]|[\u{1f300}-\u{1f5ff}]|[\u{1f600}-\u{1f64f}]|[\u{1f680}-\u{1f6ff}]/gu;
+            return emojiRegex.test(text.trim());
+        }
+
+        function validateInputs() {
+            const url = postUrlInput.value.trim();
+            const emojis = emojisInput.value.trim();
+
+            if (!url) {
+                showAlert('URL postingan tidak boleh kosong!');
+                return false;
+            }
+
+            if (!emojis) {
+                showAlert('Reaction emoji tidak boleh kosong!');
+                return false;
+            }
+
+            if (!isValidWhatsAppChannelUrl(url)) {
+                showAlert('URL WhatsApp Channel tidak valid!');
+                return false;
+            }
+
+            const emojiList = emojis.split(',').map(e => e.trim()).filter(Boolean);
+            
+            if (emojiList.length === 0 || emojiList.length > 5) {
+                showAlert('Masukkan 1-5 emoji yang dipisahkan dengan koma!');
+                return false;
+            }
+
+            for (const emoji of emojiList) {
+                if (!isEmoji(emoji)) {
+                    showAlert(`"${emoji}" bukan emoji yang valid!`);
+                    return false;
+                }
+            }
+
+            return { url, emojiList };
+        }
+
+        // ========== LOADING ANIMATION ==========
+        function simulateLoading() {
+            loadingBarContainer.style.display = 'block';
+            loadingBar.style.width = '0%';
+            
+            let progress = 0;
+            const target = 95;
+            const duration = 2000;
+            const interval = 30;
+            const increment = (target / duration) * interval;
+            
+            const loader = setInterval(() => {
+                progress += increment;
+                if (progress >= target) {
+                    progress = target;
+                    clearInterval(loader);
+                }
+                loadingBar.style.width = `${progress}%`;
+            }, interval);
+            
+            return () => {
+                clearInterval(loader);
+                loadingBarContainer.style.display = 'none';
+                loadingBar.style.width = '0%';
+            };
+        }
+
+        // ========== API CALL ==========
+        async function sendReactions(url, emojis) {
+            const apiUrl = `https://berrymodapeka.edgeone.app/api/react`;
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        url: url,
+                        reactions: emojis
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showToast('Reaction berhasil dikirim!');
+                    return true;
+                } else {
+                    showToast(`Error: ${data.message || 'Gagal mengirim reaction'}`, true);
+                    return false;
+                }
+            } catch (error) {
+                showToast('Terjadi kesalahan pada server', true);
+                console.error('Error:', error);
+                return false;
+            }
+        }
+
+        // ========== MAIN SEND FUNCTION ==========
+        sendBtn.addEventListener('click', async () => {
+            const validation = validateInputs();
+            if (!validation) return;
+            
+            const { url, emojiList } = validation;
+            
+            // Disable button
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'MENGIRIM...';
+            
+            // Show loading
+            const stopLoading = simulateLoading();
+            
+            try {
+                // Simulate API call with delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const success = await sendReactions(url, emojiList);
+                
+                if (success) {
+                    // Reset form on success
+                    postUrlInput.value = '';
+                    emojisInput.value = '';
+                }
+            } catch (error) {
+                showToast('Terjadi kesalahan yang tidak terduga', true);
+            } finally {
+                // Re-enable button and hide loading
+                stopLoading();
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'SEND REACT';
+            }
+        });
+
+        // ========== ENTER KEY SUPPORT ==========
+        document.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter' && !sendBtn.disabled) {
+                sendBtn.click();
+            }
+        });
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add any initialization code here
+            console.log('Auto React BERRY MOD APEKA loaded');
+        });
+    </script>
+</body>
+</html>
